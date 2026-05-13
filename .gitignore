@@ -1,0 +1,18 @@
+Ambientes Virtuais
+
+venv/
+env/
+.venv/
+
+Variáveis de Ambiente (CRÍTICO: Nunca commitar o .env)
+
+.env
+
+Arquivos gerados pelo Python
+
+pycache/
+*.pyc
+
+Ignorar PDFs de teste locais para não subir dados sensíveis ao Git
+
+*.pdf
