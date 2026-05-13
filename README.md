@@ -2,24 +2,24 @@ Analisador de Documentos com IA
 
 Ferramenta de linha de comando para análise de relatórios em PDF. Permite que analistas de negócio façam perguntas em linguagem natural sobre o conteúdo de um documento e obtenham insights estruturados juntamente com sugestões de perguntas de acompanhamento.
 
-Requisitos
+🚀 Requisitos
 
 Python 3.8+
 
 Chave de API da OpenAI
 
-Instalação
+📦 Instalação
 
 Clone o repositório:
 
-git clone <URL_DO_SEU_REPOSITORIO>
+git clone [https://github.com/AlmeidaCass/desafio_tecnico_ai_developer.git](https://github.com/AlmeidaCass/desafio_tecnico_ai_developer.git)
 cd desafio_tecnico_ai_developer
 
 
-Crie e ative um ambiente virtual (recomendado):
+Crie e ative um ambiente virtual:
 
 python -m venv venv
-source venv/bin/activate  # No Windows use: venv\Scripts\activate
+source venv/bin/activate  # No Windows: .\venv\Scripts\activate
 
 
 Instale as dependências:
@@ -27,43 +27,45 @@ Instale as dependências:
 pip install -r requirements.txt
 
 
-Configure as credenciais:
-Crie um arquivo .env na raiz do projeto e adicione sua chave de API:
+Configure o ambiente:
+Crie um ficheiro .env na raiz do projeto e adicione a sua chave:
 
-OPENAI_API_KEY=sk-sua-chave-api-aqui
-
-
-Justificativa da Escolha do Modelo
-
-Para este desafio, optei pela utilização do modelo gpt-4o-mini. A escolha baseia-se em três pilares:
-
-Custo-benefício: Possui uma relação de valor excelente para tarefas de extração e estruturação de texto em comparação com os modelos maiores.
-
-Janela de Contexto: Comporta até 128k tokens, o que é mais do que suficiente para processar relatórios gerenciais extensos em PDF em uma única chamada.
-
-Suporte Nativo a JSON: O modelo lida de forma extremamente consistente com o modo json_object e instruções rigorosas de formatação de saída, garantindo que o retorno cumpra estritamente o schema exigido pelo desafio sem quebras de código.
-
-Como Executar
-
-Execute o script passando o caminho do PDF e a pergunta desejada como argumentos:
-
-python analyzer.py "caminho/para/seu/relatorio.pdf" "Qual foi o faturamento total no último trimestre?"
+OPENAI_API_KEY=sua_chave_aqui
 
 
-Exemplo de Retorno
+🧠 Justificativa do Modelo
 
-A saída padrão (STDOUT) retornará estritamente um JSON parseável:
+Utilizei o modelo gpt-4o-mini por ser a escolha mais equilibrada para esta tarefa:
+
+Latência e Custo: É significativamente mais rápido e barato que o GPT-4o, ideal para ferramentas de BI de uso frequente.
+
+Saída Estruturada: Possui suporte nativo para json_object, garantindo que a resposta siga rigorosamente o schema solicitado sem "alucinações" de formato.
+
+Contexto: Com 128k de janela de contexto, suporta PDFs extensos sem necessidade de estratégias complexas de RAG para este desafio.
+
+🛠️ Como Executar
+
+python analyzer.py "caminho/do/arquivo.pdf" "Sua pergunta aqui"
+
+
+🧪 Testes Realizados
+
+Para garantir a robustez da solução, foram realizados testes com diferentes tipos de documentos:
+
+Documento Curto: Validação da estrutura JSON e formatação Markdown.
+
+Currículo Profissional: Teste de extração de entidades e dados estruturados em contexto médio.
+
+Documento Denso (Teológico/Teórico): Validação de processamento de grande volume de texto (3.500+ tokens) e capacidade de síntese.
+
+[!TIP]
+Os logs detalhados de execução, incluindo tokens consumidos e custos estimados para cada teste, podem ser consultados em: TEST_RESULTS.md
+
+📊 Formato de Saída (Exemplo)
 
 {
   "type": "text",
-  "text": "## Faturamento do Último Trimestre\n\nO faturamento total no **último trimestre** foi de **R$ 1.500.000,00**.\n\n### Detalhes:\n- Janeiro: R$ 400.000,00\n- Fevereiro: R$ 500.000,00\n- Março: R$ 600.000,00",
-  "source": "relatorio.pdf",
-  "suggestions": [
-    "Qual foi o produto mais vendido no trimestre?",
-    "Houve redução de custos em fevereiro?",
-    "Qual a previsão de faturamento para o próximo trimestre?"
-  ]
+  "text": "## Resumo...\n- Ponto 1...",
+  "source": "arquivo.pdf",
+  "suggestions": ["pergunta 1", "pergunta 2", "pergunta 3"]
 }
-
-
-Nota: O script também calcula e exibe no STDERR o custo estimado da chamada da API e a contagem de tokens processados, separando métricas técnicas da resposta final exigida.
